@@ -102,4 +102,4 @@ o desenvolvimento do projeto pode ser acompanhado pelo histórico de commits do 
 
 - [Isabella Camillo](https://github.com/isitasz) - implementação da fila, organização do repositório, documentação do projeto. 
 - [Victoria Camargo](https://github.com/VIckt01) -
-- Victória Furlan - 
+- [Victória Furlan](https://github.com/VickyBeets/) - 
