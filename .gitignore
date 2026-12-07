@@ -7,3 +7,7 @@ test_fila
 
 # Arquivos de compilação
 *.out
+
+# Diretórioss
+docs/
+build/
