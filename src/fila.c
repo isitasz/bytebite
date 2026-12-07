@@ -1,3 +1,12 @@
+/**
+ * file fila.c
+ * @brief Implementação de uma fila circular dinâmica de pedidos.
+ *
+ * A fila utiliza armazenamento sequencial e alocação dinâmica
+ * seguindo a lógica FIFO.
+ */
+
+
 
 #include "fila.h"
 
@@ -5,12 +14,37 @@
 #include <stdlib.h>
 #include <string.h>
 
+/**
+ * @brief Representação interna da fila circular dinâmica.
+ *
+ * Os pedidos são armazenados em um vetor sequencial.
+ * O índice inicio indica a posição do primeiro elemento,
+ * enqunato tamanho representa o número de elementos armazenados.
+ * Ou seja, quantos pedidos estão a espera.
+ *
+ * A posição dos elementos é calculada de forma circular,
+ * permitindo reutilizar espaços liberados no inicío do vetor.
+ */
+
 struct fila {
     Pedido *dados;
     size_t capacidade;
     size_t tamanho;
     size_t inicio;
 };
+
+/**
+ * @brief Aumenta a capacidade de armazenamento da fila.
+ *
+ * Duplica a capacidade do vetor com realloc.
+ * Se os elementos estiverem distribuídos entre final e início,
+ * reorganiza eles pra preservar a ordem lógica.
+ *
+ * @param fila Fila a qual terá capacidade aumentada.
+ *
+ * @return true se o crescimento for realizado;
+ * false se a fila for NULL ou houver falha do realloc.
+ */
 
 static bool fila_crescer(Fila *fila) {
     size_t capacidade_antiga = fila->capacidade;
