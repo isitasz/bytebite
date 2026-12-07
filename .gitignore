@@ -1,0 +1,9 @@
+# Executáveis
+lanchonete
+test_fila
+
+# Arquivos objeto
+*.o
+
+# Arquivos de compilação
+*.out
