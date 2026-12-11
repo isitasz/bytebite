@@ -1,30 +1,12 @@
 /**
- * file fila.c
- * @brief Implementação de uma fila circular dinâmica de pedidos.
- *
- * A fila utiliza armazenamento sequencial e alocação dinâmica
- * seguindo a lógica FIFO.
+ * @file fila.c
+ * @brief Implementação da fila circular dinâmica de pedidos.
  */
-
-
 
 #include "fila.h"
 
-#include <stdint.h>
 #include <stdlib.h>
 #include <string.h>
-
-/**
- * @brief Representação interna da fila circular dinâmica.
- *
- * Os pedidos são armazenados em um vetor sequencial.
- * O índice inicio indica a posição do primeiro elemento,
- * enqunato tamanho representa o número de elementos armazenados.
- * Ou seja, quantos pedidos estão a espera.
- *
- * A posição dos elementos é calculada de forma circular,
- * permitindo reutilizar espaços liberados no inicío do vetor.
- */
 
 struct fila {
     Pedido *dados;
@@ -33,51 +15,21 @@ struct fila {
     size_t inicio;
 };
 
-/**
- * @brief Aumenta a capacidade de armazenamento da fila.
- *
- * Duplica a capacidade do vetor com realloc.
- * Se os elementos estiverem distribuídos entre final e início,
- * reorganiza eles pra preservar a ordem lógica.
- *
- * @param fila Fila a qual terá capacidade aumentada.
- *
- * @return true se o crescimento for realizado;
- * false se a fila for NULL ou houver falha do realloc.
- */
-
+// dobra a capacidade do vetor quando enche
 static bool fila_crescer(Fila *fila) {
     size_t capacidade_antiga = fila->capacidade;
-
-    if (capacidade_antiga > SIZE_MAX / 2) {
-        return false;
-    }
-
     size_t nova_capacidade = capacidade_antiga * 2;
 
-    if (nova_capacidade > SIZE_MAX / sizeof(Pedido)) {
-        return false;
-    }
-
-    Pedido *novo_dados = realloc(
-        fila->dados,
-        nova_capacidade * sizeof(Pedido)
-    );
-
+    Pedido *novo_dados = realloc(fila->dados, nova_capacidade * sizeof(Pedido));
     if (novo_dados == NULL) {
         return false;
     }
 
+    // se a fila deu a volta no vetor, joga a parte do começo pro espaço novo
     size_t fim = fila->inicio + fila->tamanho;
-
     if (fim > capacidade_antiga) {
-        size_t quantidade_inicial = fim - capacidade_antiga;
-
-        memmove(
-            novo_dados + capacidade_antiga,
-            novo_dados,
-            quantidade_inicial * sizeof(Pedido)
-        );
+        size_t qtd_inicio = fim - capacidade_antiga;
+        memmove(novo_dados + capacidade_antiga, novo_dados, qtd_inicio * sizeof(Pedido));
     }
 
     fila->dados = novo_dados;
@@ -91,18 +43,12 @@ Fila *fila_criar(size_t capacidade_inicial) {
         capacidade_inicial = 1;
     }
 
-    if (capacidade_inicial > SIZE_MAX / sizeof(Pedido)) {
-        return NULL;
-    }
-
     Fila *fila = malloc(sizeof(Fila));
-
     if (fila == NULL) {
         return NULL;
     }
 
     fila->dados = malloc(capacidade_inicial * sizeof(Pedido));
-
     if (fila->dados == NULL) {
         free(fila);
         return NULL;

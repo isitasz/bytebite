@@ -1,113 +1,92 @@
+/**
+ * @file fila.h
+ * @brief Fila circular dinâmica de pedidos.
+ */
+
 #ifndef FILA_H
 #define FILA_H
 
 #include <stdbool.h>
 #include <stddef.h>
 
-
 /**
- * @brief Representa um pedido realizado na lanchonete.
+ * @brief Um pedido feito por uma mesa.
  */
 typedef struct {
-	int mesa;
-	int id_lanche;
+    int mesa;
+    int id_lanche;
 } Pedido;
 
-
-/*
- * @brief Tipo opaco que representa a fila de pedidos.
+/**
+ * @brief Tipo opaco da fila.
  */
 typedef struct fila Fila;
 
-
-/*
- * @brief Cria uma fila de pedidos.
+/**
+ * @brief Cria uma fila vazia.
  *
- * @param capacidade_inicial Capacidade inicial do vetor, mínimo automático 1.
- *
- * @return Ponteiro para a fila criada, ou NULL em caso de falha.
+ * @param capacidade_inicial Tamanho inicial do vetor (se for 0, usa 1).
+ * @return Ponteiro para a fila, ou NULL se o malloc falhar.
  */
-Fila *fila_criar(size_t capacidade_i);
-
+Fila *fila_criar(size_t capacidade_inicial);
 
 /**
- * @brief Libera a memória ocupada pela fila.
+ * @brief Libera a memória da fila.
  *
- * @param fila Fila a ser destruída.
+ * @param fila Fila a ser destruída (pode ser NULL).
  */
 void fila_destruir(Fila *fila);
-
 
 /**
  * @brief Verifica se a fila está vazia.
  *
  * @param fila Fila a ser consultada.
- *
- * @return true se a fila estiver vazia ou for NULL;
- * false caso contrário.
+ * @return true se estiver vazia ou for NULL.
  */
 bool fila_vazia(const Fila *fila);
 
-
 /**
- * @brief Retorna a quantidade de pedidos armazenados.
+ * @brief Retorna quantos pedidos estão na fila.
  *
  * @param fila Fila a ser consultada.
- *
- * @return Número de pedidos armazenados ou zero se a fila for NULL.
+ * @return Quantidade de pedidos, ou 0 se a fila for NULL.
  */
 size_t fila_tamanho(const Fila *fila);
 
-
 /**
- * @brief Insere um pedido no final da fila.
+ * @brief Coloca um pedido no fim da fila (dobra o vetor se precisar).
  *
- * A capacidade interna é aumentada automaticamente quando necessário.
- *
- * @param fila Fila na qual o pedido será inserido.
- * @param pedido Pedido a ser inserido.
- *
- * @return true se a inserção for realizada; false se a fila for NULL
- * ou ocorrer falha.
+ * @param fila Fila de destino.
+ * @param pedido Pedido a inserir.
+ * @return true se inseriu; false se a fila for NULL ou faltar memória.
  */
 bool fila_enfileirar(Fila *fila, Pedido pedido);
 
-
 /**
- * @brief Remove o primeiro pedido da fila.
+ * @brief Tira o primeiro pedido da fila.
  *
- * @param fila Fila da qual o pedido será removido.
- * @param pedido Ponteiro que receberá o pedido removido.
- *
- * @return true se a remoção for realizada; false se a fila estiver
- * vazia, for NULL ou se o ponteiro de saída for NULL.
+ * @param fila Fila de origem.
+ * @param pedido Recebe o pedido removido.
+ * @return true se removeu; false se a fila estiver vazia ou algum ponteiro for NULL.
  */
 bool fila_desenfileirar(Fila *fila, Pedido *pedido);
 
-
 /**
- * @brief Consulta o primeiro pedido sem remover.
+ * @brief Olha o primeiro pedido sem tirar da fila.
  *
  * @param fila Fila a ser consultada.
- * @param pedido Ponteiro que receberá uma cópia do primeiro pedido.
- *
- * @return true se a consulta for realizada; false se a fila estiver
- * vazia, for NULL ou se o ponteiro de saída for NULL.
+ * @param pedido Recebe uma cópia do pedido.
+ * @return true se achou; false se estiver vazia ou algum ponteiro for NULL.
  */
 bool fila_proximo(const Fila *fila, Pedido *pedido);
 
-
 /**
- * @brief Consulta um pedido a partir de sua posição.
- *
- * A posição zero corresponde ao primeiro pedido adicionado.
+ * @brief Pega o pedido de uma posição específica (0 é o primeiro).
  *
  * @param fila Fila a ser consultada.
- * @param posicao Posição lógica do pedido.
- * @param pedido Ponteiro que receberá uma cópia do pedido.
- *
- * @return true se a posição existir e a consulta for realizada;
- * false caso contrário.
+ * @param posicao Índice lógico na fila.
+ * @param pedido Recebe uma cópia do pedido.
+ * @return true se a posição existir; false caso contrário.
  */
 bool fila_obter(const Fila *fila, size_t posicao, Pedido *pedido);
 

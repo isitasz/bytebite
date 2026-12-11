@@ -1,6 +1,7 @@
 # Executáveis
-lanchonete
+bytebite
 test_fila
+test_lista
 
 # Arquivos objeto
 *.o
@@ -8,6 +9,6 @@ test_fila
 # Arquivos de compilação
 *.out
 
-# Diretórioss
+# Diretórios
 docs/
 build/
