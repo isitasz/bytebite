@@ -100,6 +100,6 @@ o desenvolvimento do projeto pode ser acompanhado pelo histórico de commits do 
 
 ## Colaboradores
 
-- [Isabella Camillo](https://github.com/isitasz) - implementação da fila, organização do repositório, documentação do projeto. 
-- [Victoria Camargo](https://github.com/VIckt01) -
-- [Victória Furlan](https://github.com/VickyBeets/) - 
+- [Isabella Camillo](https://github.com/isitasz) - implementação da fila, organização do repositório, documentação do projeto, desenvolvimento da main.
+- [Victoria Camargo](https://github.com/VIckt01) - implementação da pilha, desenvolvimento da main.
+- [Victória Furlan](https://github.com/VickyBeets/) - implementação da lista, desenvolvimento da main.
