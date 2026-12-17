@@ -17,13 +17,14 @@ o ByteBite é uma pequena aplicação desenvolvida para auxiliar no gerenciament
 
 - compilador GCC.
 - make.
+- Doxygen (só para gerar a documentação).
 
 ## Compilação
 
 clone o repositório:
 
 ```bash
-git clone https://github.com/SEU-USUARIO/bytebite.git
+git clone https://github.com/isitasz/bytebite.git
 cd bytebite
 ```
 
@@ -43,7 +44,22 @@ após a compilação, execute:
 
 ## Como usar:
 
-WIP
+ao iniciar, o cardápio já vem com alguns itens e aparece o menu:
+
+```text
+1 - Ver cardápio
+2 - Adicionar item
+3 - Remover item
+4 - Registrar pedido
+5 - Ver fila de pedidos
+6 - Processar próximo pedido
+0 - Sair
+```
+
+- **adicionar item:** pede o nome e o preço (pode usar ponto ou vírgula).
+- **remover item:** pede o id do item.
+- **registrar pedido:** pede o número da mesa e o id do item.
+- **processar próximo pedido:** tira da fila o pedido mais antigo.
 
 ---
 
@@ -53,7 +69,7 @@ WIP
 
 o projeto implementou as seguintes estruturas:
 
-- **lista duplamente encadeada circular com sentinela:** utilizada para gerenciar os itens do cardápio.
+- **lista duplamente encadeada circular com sentinela:** utilizada para gerenciar os itens do cardápio. a remoção de um item no meio da lista é feita com um iterador.
 - **fila circular dinâmica:** utilizada para organizar os pedidos em ordem FIFO.
 
 ## Árvore do projeto
@@ -100,6 +116,5 @@ o desenvolvimento do projeto pode ser acompanhado pelo histórico de commits do 
 
 ## Colaboradores
 
-- [Isabella Camillo](https://github.com/isitasz) - implementação da fila, organização do repositório, documentação do projeto, desenvolvimento da main.
-- [Victoria Camargo](https://github.com/VIckt01) - implementação da pilha, desenvolvimento da main.
-- [Victória Furlan](https://github.com/VickyBeets/) - implementação da lista, desenvolvimento da main.
+- [Isabella Camillo](https://github.com/isitasz) - implementação da fila e dos testes da fila, interface da lista (`lista.h`), Makefile e Doxyfile, organização do repositório, documentação do projeto, e na main o menu e a parte dos pedidos (fila).
+- [Victória Furlan](https://github.com/VickyBeets/) - implementação da lista (`lista.c`) e dos testes da lista, e na main a parte do cardápio (lista).
