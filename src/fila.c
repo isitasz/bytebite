@@ -1,5 +1,5 @@
 /**
- * file fila.c
+ * @file fila.c
  * @brief Implementação de uma fila circular dinâmica de pedidos.
  *
  * A fila utiliza armazenamento sequencial e alocação dinâmica
@@ -19,11 +19,11 @@
  *
  * Os pedidos são armazenados em um vetor sequencial.
  * O índice inicio indica a posição do primeiro elemento,
- * enqunato tamanho representa o número de elementos armazenados.
+ * enquanto tamanho representa o número de elementos armazenados.
  * Ou seja, quantos pedidos estão a espera.
  *
  * A posição dos elementos é calculada de forma circular,
- * permitindo reutilizar espaços liberados no inicío do vetor.
+ * permitindo reutilizar espaços liberados no início do vetor.
  */
 
 struct fila {
@@ -40,7 +40,7 @@ struct fila {
  * Se os elementos estiverem distribuídos entre final e início,
  * reorganiza eles pra preservar a ordem lógica.
  *
- * @param fila Fila a qual terá capacidade aumentada.
+ * @param fila Fila que terá a capacidade aumentada.
  *
  * @return true se o crescimento for realizado;
  * false se a fila for NULL ou houver falha do realloc.
