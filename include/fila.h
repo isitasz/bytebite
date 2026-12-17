@@ -14,20 +14,20 @@ typedef struct {
 } Pedido;
 
 
-/*
+/**
  * @brief Tipo opaco que representa a fila de pedidos.
  */
 typedef struct fila Fila;
 
 
-/*
+/**
  * @brief Cria uma fila de pedidos.
  *
  * @param capacidade_inicial Capacidade inicial do vetor, mínimo automático 1.
  *
  * @return Ponteiro para a fila criada, ou NULL em caso de falha.
  */
-Fila *fila_criar(size_t capacidade_i);
+Fila *fila_criar(size_t capacidade_inicial);
 
 
 /**
