@@ -9,10 +9,12 @@
 #include <stdbool.h>
 #include <stddef.h>
 
-/** Representa um pedido realizado na lanchonete. */
+/**
+ * @brief Representa um pedido realizado na lanchonete.
+ */
 typedef struct {
-    int mesa;
-    int id_lanche;
+  int mesa;
+  int id_lanche;
 } Pedido;
 
 /** Tipo opaco da fila de pedidos. */
@@ -20,7 +22,8 @@ typedef struct fila Fila;
 
 /**
  * Cria uma fila de pedidos.
- * Se capacidade_inicial for 0, usa 1 por padrão. Retorna NULL se faltar memória.
+ * Se capacidade_inicial for 0, usa 1 por padrão. Retorna NULL se faltar
+ * memória.
  */
 Fila *fila_criar(size_t capacidade_inicial);
 

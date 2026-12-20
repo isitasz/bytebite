@@ -11,11 +11,13 @@
 
 #define NOME_ITEM_MAX 40
 
-/** Item do cardápio da lanchonete. */
+/**
+ * @brief Representa um item do cardápio da lanchonete.
+ */
 typedef struct {
-    int id;
-    char nome[NOME_ITEM_MAX];
-    double preco;
+  int id;
+  char nome[NOME_ITEM_MAX];
+  double preco;
 } Item;
 
 /** Lista duplamente encadeada circular com nó sentinela. */
