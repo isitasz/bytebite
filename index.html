@@ -1,0 +1,197 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.15.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>ByteBite: ByteBite</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">ByteBite
+   </div>
+   <div id="projectbrief">Sistema de pedidos de lanchonete desenvolvido em C</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Gerado por Doxygen 1.15.0 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+$(function() {
+  initMenu('',true,false,'search.php','Localizar',true);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(function(){initNavTree('index.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Carregando...</div>
+<div class="SRStatus" id="Searching">Procurando...</div>
+<div class="SRStatus" id="NoMatches">Nenhuma entrada encontrada</div>
+</div>
+</div>
+</div>
+</div>
+
+<div><div class="header">
+  <div class="headertitle"><div class="title">ByteBite </div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><p><a class="anchor" id="md_README"></a></p>
+<p>um sistema de gerenciamento de pedidos de lanchonete desenvolvido em C.</p>
+<p>o ByteBite é uma pequena aplicação desenvolvida para auxiliar no gerenciamento de uma lanchonete, permitindo organizar os itens do cardápio e controlar os pedidos realizados pelos clientes.</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1"></a>
+Funcionalidades</h1>
+<ul>
+<li>gerenciamento dos itens do cardápio.</li>
+<li>cadastro e consulta de pedidos.</li>
+<li>organização dos pedidos em ordem de chegada.</li>
+<li>processamento dos pedidos pela cozinha.</li>
+</ul>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md2"></a>
+Requisitos</h1>
+<ul>
+<li>compilador GCC.</li>
+<li>make.</li>
+<li>Doxygen (só para gerar a documentação).</li>
+</ul>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md3"></a>
+Compilação</h1>
+<p>clone o repositório:</p>
+<div class="fragment"><div class="line">git clone https://github.com/isitasz/bytebite.git</div>
+<div class="line">cd bytebite</div>
+</div><!-- fragment --><p>compile o projeto:</p>
+<div class="fragment"><div class="line">make</div>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md4"></a>
+Execução</h1>
+<p>após a compilação, execute:</p>
+<div class="fragment"><div class="line">./build/bytebite</div>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md5"></a>
+Como usar:</h1>
+<p>ao iniciar, o cardápio já vem com alguns itens e aparece o menu:</p>
+<div class="fragment"><div class="line">1 - Ver cardápio</div>
+<div class="line">2 - Adicionar item</div>
+<div class="line">3 - Remover item</div>
+<div class="line">4 - Registrar pedido</div>
+<div class="line">5 - Ver fila de pedidos</div>
+<div class="line">6 - Processar próximo pedido</div>
+<div class="line">0 - Sair</div>
+</div><!-- fragment --><ul>
+<li><b>adicionar item:</b> pede o nome e o preço (pode usar ponto ou vírgula).</li>
+<li><b>remover item:</b> pede o id do item.</li>
+<li><b>registrar pedido:</b> pede o número da mesa e o id do item.</li>
+<li><b>processar próximo pedido:</b> tira da fila o pedido mais antigo.</li>
+</ul>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md7"></a>
+Detalhes Técnicos</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md8"></a>
+Estruturas de dados</h2>
+<p>o projeto implementou as seguintes estruturas:</p>
+<ul>
+<li><b>lista duplamente encadeada circular com sentinela:</b> utilizada para gerenciar os itens do cardápio. a remoção de um item no meio da lista é feita com um iterador.</li>
+<li><b>fila circular dinâmica:</b> utilizada para organizar os pedidos em ordem FIFO.</li>
+</ul>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md9"></a>
+Árvore do projeto</h2>
+<div class="fragment"><div class="line">.</div>
+<div class="line">├── include/</div>
+<div class="line">│   ├── fila.h</div>
+<div class="line">│   └── lista.h</div>
+<div class="line">├── src/</div>
+<div class="line">│   ├── fila.c</div>
+<div class="line">│   ├── lista.c</div>
+<div class="line">│   └── main.c</div>
+<div class="line">├── tests/</div>
+<div class="line">│   ├── test_fila.c</div>
+<div class="line">│   └── test_lista.c</div>
+<div class="line">├── Makefile</div>
+<div class="line">├── Doxyfile</div>
+<div class="line">└── README.md</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md10"></a>
+Testes unitários</h2>
+<p>para compilar e executar os testes automatizados:</p>
+<div class="fragment"><div class="line">make test</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md11"></a>
+Documentação</h2>
+<p>a documentação técnica do projeto foi gerada utilizando Doxygen.</p>
+<p>para gerar a documentação:</p>
+<div class="fragment"><div class="line">make docs</div>
+</div><!-- fragment --><p>os arquivos gerados ficam disponíveis no diretório <span class="tt">docs/</span>.</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md12"></a>
+Histórico de desenvolvimento</h2>
+<p>o desenvolvimento do projeto pode ser acompanhado pelo histórico de commits do repositório, que registra as alterações e implementações realizadas ao longo do trabalho.</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md13"></a>
+Colaboradores</h2>
+<ul>
+<li><a href="https://github.com/isitasz">Isabella Camillo</a> - implementação da fila e dos testes da fila, interface da lista (<span class="tt"><a class="el" href="lista_8h.html" title="Lista duplamente encadeada circular com sentinela (cardápio).">lista.h</a></span>), Makefile e Doxyfile, organização do repositório, documentação do projeto, e na main o menu e a parte dos pedidos (fila).</li>
+<li><a href="https://github.com/VickyBeets/">Victória Furlan</a> - implementação da lista (<span class="tt"><a class="el" href="lista_8c.html" title="Implementação da lista duplamente encadeada circular com sentinela.">lista.c</a></span>) e dos testes da lista, e na main a parte do cardápio (lista). </li>
+</ul>
+</div></div><!-- PageDoc -->
+<a href="doxygen_crawl.html"></a>
+</div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="footer">Gerado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.15.0 </li>
+  </ul>
+</div>
+</body>
+</html>

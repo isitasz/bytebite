@@ -1,0 +1,181 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.15.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>ByteBite: Código-Fonte de include/lista.h</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">ByteBite
+   </div>
+   <div id="projectbrief">Sistema de pedidos de lanchonete desenvolvido em C</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Gerado por Doxygen 1.15.0 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+$(function() {
+  initMenu('',true,false,'search.php','Localizar',true);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(function(){initNavTree('lista_8h_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Carregando...</div>
+<div class="SRStatus" id="Searching">Procurando...</div>
+<div class="SRStatus" id="NoMatches">Nenhuma entrada encontrada</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">lista.h</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="lista_8h.html">Ir para a documentação deste ficheiro.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span> </div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="preprocessor">#ifndef LISTA_H</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="preprocessor">#define LISTA_H</span></div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span> </div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#include &lt;stdbool.h&gt;</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="preprocessor">#include &lt;stddef.h&gt;</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span> </div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno"><a class="line" href="lista_8h.html#a76acf35448217435fbac4591dac4e956">   12</a></span><span class="preprocessor">#define NOME_ITEM_MAX 40</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span></div>
+<div class="foldopen" id="foldopen00017" data-start="{" data-end="};">
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno"><a class="line" href="structItem.html">   17</a></span><span class="keyword">typedef</span> <span class="keyword">struct </span>{</div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno"><a class="line" href="structItem.html#ae901ac3ab2273113f746340a7db4e388">   18</a></span>  <span class="keywordtype">int</span> <a class="code hl_variable" href="structItem.html#ae901ac3ab2273113f746340a7db4e388">id</a>;</div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno"><a class="line" href="structItem.html#a7ee3400b5bada679364effcec6dfb2c2">   19</a></span>  <span class="keywordtype">char</span> <a class="code hl_variable" href="structItem.html#a7ee3400b5bada679364effcec6dfb2c2">nome</a>[<a class="code hl_define" href="lista_8h.html#a76acf35448217435fbac4591dac4e956">NOME_ITEM_MAX</a>];</div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno"><a class="line" href="structItem.html#a6cb525a37a13d97267b7ef5bf48764bb">   20</a></span>  <span class="keywordtype">double</span> <a class="code hl_variable" href="structItem.html#a6cb525a37a13d97267b7ef5bf48764bb">preco</a>;</div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>} <a class="code hl_struct" href="structItem.html">Item</a>;</div>
+</div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span></div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno"><a class="line" href="lista_8h.html#a83d34a2ef405ccb8e18cf64ba8d2cb0d">   26</a></span><span class="keyword">typedef</span> <span class="keyword">struct </span><a class="code hl_struct" href="structlista.html">lista</a> <a class="code hl_typedef" href="lista_8h.html#a83d34a2ef405ccb8e18cf64ba8d2cb0d">Lista</a>;</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span></div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno"><a class="line" href="lista_8h.html#aeb7ae80a3fbad51b87434f5a4c25bbcb">   31</a></span><span class="keyword">typedef</span> <span class="keyword">struct </span><a class="code hl_struct" href="structlista__iter.html">lista_iter</a> <a class="code hl_typedef" href="lista_8h.html#aeb7ae80a3fbad51b87434f5a4c25bbcb">ListaIter</a>;</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span></div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span><a class="code hl_typedef" href="lista_8h.html#a83d34a2ef405ccb8e18cf64ba8d2cb0d">Lista</a> *<a class="code hl_function" href="lista_8h.html#a011f8e8dca2cc3c26701e8a78ed09999">lista_criar</a>(<span class="keywordtype">void</span>);</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span></div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span><span class="keywordtype">void</span> <a class="code hl_function" href="lista_8h.html#a65150814d353e9b31cb0d5d2b4393215">lista_destruir</a>(<a class="code hl_typedef" href="lista_8h.html#a83d34a2ef405ccb8e18cf64ba8d2cb0d">Lista</a> *<a class="code hl_struct" href="structlista.html">lista</a>);</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span></div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span><span class="keywordtype">bool</span> <a class="code hl_function" href="lista_8h.html#a567e2fb8336525b93b7e2fe9ddc4773f">lista_vazia</a>(<span class="keyword">const</span> <a class="code hl_typedef" href="lista_8h.html#a83d34a2ef405ccb8e18cf64ba8d2cb0d">Lista</a> *<a class="code hl_struct" href="structlista.html">lista</a>);</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span></div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span><span class="keywordtype">size_t</span> <a class="code hl_function" href="lista_8h.html#af7d496b4c42851d385e7f5e73e75bed5">lista_tamanho</a>(<span class="keyword">const</span> <a class="code hl_typedef" href="lista_8h.html#a83d34a2ef405ccb8e18cf64ba8d2cb0d">Lista</a> *<a class="code hl_struct" href="structlista.html">lista</a>);</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span></div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span><span class="keywordtype">bool</span> <a class="code hl_function" href="lista_8h.html#a2bb2120367e0270d5527021d8d04b7a3">lista_inserir_inicio</a>(<a class="code hl_typedef" href="lista_8h.html#a83d34a2ef405ccb8e18cf64ba8d2cb0d">Lista</a> *<a class="code hl_struct" href="structlista.html">lista</a>, <a class="code hl_struct" href="structItem.html">Item</a> item);</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span></div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span><span class="keywordtype">bool</span> <a class="code hl_function" href="lista_8h.html#a7122f336f989c25960a6a92fc1fa857c">lista_inserir_fim</a>(<a class="code hl_typedef" href="lista_8h.html#a83d34a2ef405ccb8e18cf64ba8d2cb0d">Lista</a> *<a class="code hl_struct" href="structlista.html">lista</a>, <a class="code hl_struct" href="structItem.html">Item</a> item);</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span></div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span><span class="keywordtype">bool</span> <a class="code hl_function" href="lista_8h.html#a54ba871a41d74d6a966f218390239ab5">lista_remover_inicio</a>(<a class="code hl_typedef" href="lista_8h.html#a83d34a2ef405ccb8e18cf64ba8d2cb0d">Lista</a> *<a class="code hl_struct" href="structlista.html">lista</a>, <a class="code hl_struct" href="structItem.html">Item</a> *item);</div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span></div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span><span class="keywordtype">bool</span> <a class="code hl_function" href="lista_8h.html#a49bbb71f46332d9c638826b6fb8ef423">lista_remover_fim</a>(<a class="code hl_typedef" href="lista_8h.html#a83d34a2ef405ccb8e18cf64ba8d2cb0d">Lista</a> *<a class="code hl_struct" href="structlista.html">lista</a>, <a class="code hl_struct" href="structItem.html">Item</a> *item);</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span></div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span><a class="code hl_typedef" href="lista_8h.html#aeb7ae80a3fbad51b87434f5a4c25bbcb">ListaIter</a> *<a class="code hl_function" href="lista_8h.html#ac0b82f6b55f8e9ad20c9ea6208dee5f0">lista_iter_criar</a>(<a class="code hl_typedef" href="lista_8h.html#a83d34a2ef405ccb8e18cf64ba8d2cb0d">Lista</a> *<a class="code hl_struct" href="structlista.html">lista</a>);</div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span></div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span><span class="keywordtype">void</span> <a class="code hl_function" href="lista_8h.html#ace94d3bab7cf8902b5f80fe45fc25967">lista_iter_destruir</a>(<a class="code hl_typedef" href="lista_8h.html#aeb7ae80a3fbad51b87434f5a4c25bbcb">ListaIter</a> *iter);</div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span></div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span><span class="keywordtype">bool</span> <a class="code hl_function" href="lista_8h.html#ae860d778cf66f2242fd87d5034230084">lista_iter_fim</a>(<span class="keyword">const</span> <a class="code hl_typedef" href="lista_8h.html#aeb7ae80a3fbad51b87434f5a4c25bbcb">ListaIter</a> *iter);</div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span></div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span><span class="keywordtype">bool</span> <a class="code hl_function" href="lista_8h.html#a4a096f0708caa3cde652e0474c2daebc">lista_iter_obter</a>(<span class="keyword">const</span> <a class="code hl_typedef" href="lista_8h.html#aeb7ae80a3fbad51b87434f5a4c25bbcb">ListaIter</a> *iter, <a class="code hl_struct" href="structItem.html">Item</a> *item);</div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span></div>
+<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span><span class="keywordtype">void</span> <a class="code hl_function" href="lista_8h.html#a2b86c93f26db88d4ddeb4debaf06cc47">lista_iter_avancar</a>(<a class="code hl_typedef" href="lista_8h.html#aeb7ae80a3fbad51b87434f5a4c25bbcb">ListaIter</a> *iter);</div>
+<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span></div>
+<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span><span class="keywordtype">bool</span> <a class="code hl_function" href="lista_8h.html#acc83ecd99256c423cde47d03409b24da">lista_iter_remover</a>(<a class="code hl_typedef" href="lista_8h.html#aeb7ae80a3fbad51b87434f5a4c25bbcb">ListaIter</a> *iter, <a class="code hl_struct" href="structItem.html">Item</a> *item);</div>
+<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span> </div>
+<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span> </div>
+<div class="ttc" id="alista_8h_html_a011f8e8dca2cc3c26701e8a78ed09999"><div class="ttname"><a href="lista_8h.html#a011f8e8dca2cc3c26701e8a78ed09999">lista_criar</a></div><div class="ttdeci">Lista * lista_criar(void)</div><div class="ttdoc">Cria uma lista vazia.</div><div class="ttdef"><b>Definição</b> lista.c:60</div></div>
+<div class="ttc" id="alista_8h_html_a2b86c93f26db88d4ddeb4debaf06cc47"><div class="ttname"><a href="lista_8h.html#a2b86c93f26db88d4ddeb4debaf06cc47">lista_iter_avancar</a></div><div class="ttdeci">void lista_iter_avancar(ListaIter *iter)</div><div class="ttdoc">Avança o iterador para o próximo item.</div><div class="ttdef"><b>Definição</b> lista.c:171</div></div>
+<div class="ttc" id="alista_8h_html_a2bb2120367e0270d5527021d8d04b7a3"><div class="ttname"><a href="lista_8h.html#a2bb2120367e0270d5527021d8d04b7a3">lista_inserir_inicio</a></div><div class="ttdeci">bool lista_inserir_inicio(Lista *lista, Item item)</div><div class="ttdoc">Insere uma cópia do item no início da lista.</div><div class="ttdef"><b>Definição</b> lista.c:102</div></div>
+<div class="ttc" id="alista_8h_html_a49bbb71f46332d9c638826b6fb8ef423"><div class="ttname"><a href="lista_8h.html#a49bbb71f46332d9c638826b6fb8ef423">lista_remover_fim</a></div><div class="ttdeci">bool lista_remover_fim(Lista *lista, Item *item)</div><div class="ttdoc">Remove o último item da lista e copia para *item.</div><div class="ttdef"><b>Definição</b> lista.c:127</div></div>
+<div class="ttc" id="alista_8h_html_a4a096f0708caa3cde652e0474c2daebc"><div class="ttname"><a href="lista_8h.html#a4a096f0708caa3cde652e0474c2daebc">lista_iter_obter</a></div><div class="ttdeci">bool lista_iter_obter(const ListaIter *iter, Item *item)</div><div class="ttdoc">Copia o item atual para *item sem remover da lista.</div><div class="ttdef"><b>Definição</b> lista.c:162</div></div>
+<div class="ttc" id="alista_8h_html_a54ba871a41d74d6a966f218390239ab5"><div class="ttname"><a href="lista_8h.html#a54ba871a41d74d6a966f218390239ab5">lista_remover_inicio</a></div><div class="ttdeci">bool lista_remover_inicio(Lista *lista, Item *item)</div><div class="ttdoc">Remove o primeiro item da lista e copia para *item.</div><div class="ttdef"><b>Definição</b> lista.c:118</div></div>
+<div class="ttc" id="alista_8h_html_a567e2fb8336525b93b7e2fe9ddc4773f"><div class="ttname"><a href="lista_8h.html#a567e2fb8336525b93b7e2fe9ddc4773f">lista_vazia</a></div><div class="ttdeci">bool lista_vazia(const Lista *lista)</div><div class="ttdoc">Verifica se a lista está vazia.</div><div class="ttdef"><b>Definição</b> lista.c:90</div></div>
+<div class="ttc" id="alista_8h_html_a65150814d353e9b31cb0d5d2b4393215"><div class="ttname"><a href="lista_8h.html#a65150814d353e9b31cb0d5d2b4393215">lista_destruir</a></div><div class="ttdeci">void lista_destruir(Lista *lista)</div><div class="ttdoc">Libera a lista e todos os nós. Os iteradores devem ser destruídos antes.</div><div class="ttdef"><b>Definição</b> lista.c:74</div></div>
+<div class="ttc" id="alista_8h_html_a7122f336f989c25960a6a92fc1fa857c"><div class="ttname"><a href="lista_8h.html#a7122f336f989c25960a6a92fc1fa857c">lista_inserir_fim</a></div><div class="ttdeci">bool lista_inserir_fim(Lista *lista, Item item)</div><div class="ttdoc">Insere uma cópia do item no fim da lista.</div><div class="ttdef"><b>Definição</b> lista.c:110</div></div>
+<div class="ttc" id="alista_8h_html_a76acf35448217435fbac4591dac4e956"><div class="ttname"><a href="lista_8h.html#a76acf35448217435fbac4591dac4e956">NOME_ITEM_MAX</a></div><div class="ttdeci">#define NOME_ITEM_MAX</div><div class="ttdef"><b>Definição</b> lista.h:12</div></div>
+<div class="ttc" id="alista_8h_html_a83d34a2ef405ccb8e18cf64ba8d2cb0d"><div class="ttname"><a href="lista_8h.html#a83d34a2ef405ccb8e18cf64ba8d2cb0d">Lista</a></div><div class="ttdeci">struct lista Lista</div><div class="ttdoc">Lista duplamente encadeada circular com nó sentinela.</div><div class="ttdef"><b>Definição</b> lista.h:26</div></div>
+<div class="ttc" id="alista_8h_html_ac0b82f6b55f8e9ad20c9ea6208dee5f0"><div class="ttname"><a href="lista_8h.html#ac0b82f6b55f8e9ad20c9ea6208dee5f0">lista_iter_criar</a></div><div class="ttdeci">ListaIter * lista_iter_criar(Lista *lista)</div><div class="ttdoc">Cria um iterador apontando para o primeiro item (ou para o fim, se vazia).</div><div class="ttdef"><b>Definição</b> lista.c:136</div></div>
+<div class="ttc" id="alista_8h_html_acc83ecd99256c423cde47d03409b24da"><div class="ttname"><a href="lista_8h.html#acc83ecd99256c423cde47d03409b24da">lista_iter_remover</a></div><div class="ttdeci">bool lista_iter_remover(ListaIter *iter, Item *item)</div><div class="ttdoc">Remove o item atual e copia para *item.</div><div class="ttdef"><b>Definição</b> lista.c:177</div></div>
+<div class="ttc" id="alista_8h_html_ace94d3bab7cf8902b5f80fe45fc25967"><div class="ttname"><a href="lista_8h.html#ace94d3bab7cf8902b5f80fe45fc25967">lista_iter_destruir</a></div><div class="ttdeci">void lista_iter_destruir(ListaIter *iter)</div><div class="ttdoc">Libera a memória do iterador sem alterar a lista.</div><div class="ttdef"><b>Definição</b> lista.c:154</div></div>
+<div class="ttc" id="alista_8h_html_ae860d778cf66f2242fd87d5034230084"><div class="ttname"><a href="lista_8h.html#ae860d778cf66f2242fd87d5034230084">lista_iter_fim</a></div><div class="ttdeci">bool lista_iter_fim(const ListaIter *iter)</div><div class="ttdoc">Verifica se o iterador já passou do último item.</div><div class="ttdef"><b>Definição</b> lista.c:158</div></div>
+<div class="ttc" id="alista_8h_html_aeb7ae80a3fbad51b87434f5a4c25bbcb"><div class="ttname"><a href="lista_8h.html#aeb7ae80a3fbad51b87434f5a4c25bbcb">ListaIter</a></div><div class="ttdeci">struct lista_iter ListaIter</div><div class="ttdoc">Iterador para percorrer e remover itens da lista.</div><div class="ttdef"><b>Definição</b> lista.h:31</div></div>
+<div class="ttc" id="alista_8h_html_af7d496b4c42851d385e7f5e73e75bed5"><div class="ttname"><a href="lista_8h.html#af7d496b4c42851d385e7f5e73e75bed5">lista_tamanho</a></div><div class="ttdeci">size_t lista_tamanho(const Lista *lista)</div><div class="ttdoc">Retorna a quantidade de itens da lista.</div><div class="ttdef"><b>Definição</b> lista.c:94</div></div>
+<div class="ttc" id="astructItem_html"><div class="ttname"><a href="structItem.html">Item</a></div><div class="ttdoc">Representa um item do cardápio da lanchonete.</div><div class="ttdef"><b>Definição</b> lista.h:17</div></div>
+<div class="ttc" id="astructItem_html_a6cb525a37a13d97267b7ef5bf48764bb"><div class="ttname"><a href="structItem.html#a6cb525a37a13d97267b7ef5bf48764bb">Item::preco</a></div><div class="ttdeci">double preco</div><div class="ttdef"><b>Definição</b> lista.h:20</div></div>
+<div class="ttc" id="astructItem_html_a7ee3400b5bada679364effcec6dfb2c2"><div class="ttname"><a href="structItem.html#a7ee3400b5bada679364effcec6dfb2c2">Item::nome</a></div><div class="ttdeci">char nome[NOME_ITEM_MAX]</div><div class="ttdef"><b>Definição</b> lista.h:19</div></div>
+<div class="ttc" id="astructItem_html_ae901ac3ab2273113f746340a7db4e388"><div class="ttname"><a href="structItem.html#ae901ac3ab2273113f746340a7db4e388">Item::id</a></div><div class="ttdeci">int id</div><div class="ttdef"><b>Definição</b> lista.h:18</div></div>
+<div class="ttc" id="astructlista__iter_html"><div class="ttname"><a href="structlista__iter.html">lista_iter</a></div><div class="ttdef"><b>Definição</b> lista.c:27</div></div>
+<div class="ttc" id="astructlista_html"><div class="ttname"><a href="structlista.html">lista</a></div><div class="ttdef"><b>Definição</b> lista.c:21</div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_d44c64559bbebec7f509842c48db8b23.html">include</a></li><li class="navelem"><a href="lista_8h.html">lista.h</a></li>
+    <li class="footer">Gerado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.15.0 </li>
+  </ul>
+</div>
+</body>
+</html>
