@@ -111,6 +111,8 @@ make docs
 
 os arquivos gerados ficam disponíveis no diretório `docs/`.
 
+[disponibilização online](https://isitasz.github.io/bytebite)
+
 ## Histórico de desenvolvimento
 
 o desenvolvimento do projeto pode ser acompanhado pelo histórico de commits do repositório, que registra as alterações e implementações realizadas ao longo do trabalho.
