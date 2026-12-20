@@ -84,7 +84,8 @@ o projeto implementou as seguintes estruturas:
 │   ├── lista.c
 │   └── main.c
 ├── tests/
-├── docs/
+│   ├── test_fila.c
+│   └── test_lista.c
 ├── Makefile
 ├── Doxyfile
 └── README.md

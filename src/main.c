@@ -16,7 +16,7 @@
 #define TAM_LINHA 100
 #define CAPACIDADE_INICIAL 4
 
-/* funções do cardápio, parte da Victória Furlan (ainda não escritas).
+/* funções do cardápio, parte da Victória Furlan.
    as definições ficam na seção "cardápio" mais abaixo */
 
 /* procura um item pelo id. se achar, copia o item em *encontrado */
@@ -65,12 +65,14 @@ static bool ler_linha(const char *msg, char *buffer, size_t tamanho) {
 static int ler_inteiro(const char *msg) {
     char linha[TAM_LINHA];
     int valor;
+    char extra;
 
     if (!ler_linha(msg, linha, sizeof(linha))) {
         return -1;
     }
 
-    if (sscanf(linha, "%d", &valor) != 1) {
+    /* o %c pega qualquer coisa que sobrar depois do número (ex.: "3abc") */
+    if (sscanf(linha, "%d %c", &valor, &extra) != 1) {
         return -1;
     }
 
@@ -81,6 +83,7 @@ static int ler_inteiro(const char *msg) {
 static double ler_preco(const char *msg) {
     char linha[TAM_LINHA];
     double valor;
+    char extra;
 
     if (!ler_linha(msg, linha, sizeof(linha))) {
         return -1;
@@ -92,7 +95,7 @@ static double ler_preco(const char *msg) {
         }
     }
 
-    if (sscanf(linha, "%lf", &valor) != 1 || valor <= 0) {
+    if (sscanf(linha, "%lf %c", &valor, &extra) != 1 || valor <= 0) {
         return -1;
     }
 
@@ -100,9 +103,136 @@ static double ler_preco(const char *msg) {
 }
 
 
-/* cardápio (lista) - parte da Victória Furlan
-   as funções declaradas no começo do arquivo (buscar_item, carregar_cardapio,
-   listar_cardapio, adicionar_item e remover_item) ficam aqui */
+/* cardápio (lista) - parte da Victória Furlan */
+
+static bool buscar_item(Lista *cardapio, int id, Item *encontrado) {
+    ListaIter *iter = lista_iter_criar(cardapio);
+    Item item;
+    bool achou = false;
+
+    if (iter == NULL) {
+        return false;
+    }
+
+    while (lista_iter_obter(iter, &item)) {
+        if (item.id == id) {
+            *encontrado = item;
+            achou = true;
+            break;
+        }
+        lista_iter_avancar(iter);
+    }
+
+    lista_iter_destruir(iter);
+    return achou;
+}
+
+/* monta um item com o próximo id livre e coloca no fim do cardápio */
+static bool inserir_item(Lista *cardapio, int *proximo_id, const char *nome, double preco) {
+    Item item;
+
+    item.id = *proximo_id;
+    strncpy(item.nome, nome, NOME_ITEM_MAX - 1);
+    item.nome[NOME_ITEM_MAX - 1] = '\0';
+    item.preco = preco;
+
+    if (!lista_inserir_fim(cardapio, item)) {
+        return false;
+    }
+
+    (*proximo_id)++;
+    return true;
+}
+
+static bool carregar_cardapio(Lista *cardapio, int *proximo_id) {
+    return inserir_item(cardapio, proximo_id, "X-Burguer", 18.90) &&
+           inserir_item(cardapio, proximo_id, "X-Salada", 21.50) &&
+           inserir_item(cardapio, proximo_id, "Misto quente", 12.00) &&
+           inserir_item(cardapio, proximo_id, "Batata frita", 14.00) &&
+           inserir_item(cardapio, proximo_id, "Suco natural", 9.00);
+}
+
+static void listar_cardapio(Lista *cardapio) {
+    if (lista_vazia(cardapio)) {
+        printf("\nO cardápio está vazio.\n");
+        return;
+    }
+
+    ListaIter *iter = lista_iter_criar(cardapio);
+    Item item;
+
+    if (iter == NULL) {
+        printf("\nErro de memória ao mostrar o cardápio.\n");
+        return;
+    }
+
+    printf("\n--- Cardápio ---\n");
+
+    while (lista_iter_obter(iter, &item)) {
+        printf("%3d - %-30s R$ %.2f\n", item.id, item.nome, item.preco);
+        lista_iter_avancar(iter);
+    }
+
+    lista_iter_destruir(iter);
+}
+
+static void adicionar_item(Lista *cardapio, int *proximo_id) {
+    char nome[TAM_LINHA];
+
+    if (!ler_linha("Nome: ", nome, sizeof(nome))) {
+        return;
+    }
+
+    if (strlen(nome) == 0) {
+        printf("O nome não pode ficar vazio.\n");
+        return;
+    }
+
+    if (strlen(nome) >= NOME_ITEM_MAX) {
+        printf("Nome muito grande (máximo %d letras).\n", NOME_ITEM_MAX - 1);
+        return;
+    }
+
+    double preco = ler_preco("Preço: ");
+
+    if (preco <= 0) {
+        printf("Preço inválido.\n");
+        return;
+    }
+
+    int id = *proximo_id;
+
+    if (!inserir_item(cardapio, proximo_id, nome, preco)) {
+        printf("Erro de memória, o item não foi adicionado.\n");
+        return;
+    }
+
+    printf("Item adicionado com id %d.\n", id);
+}
+
+static void remover_item(Lista *cardapio) {
+    int id = ler_inteiro("ID do item: ");
+    ListaIter *iter = lista_iter_criar(cardapio);
+    Item item;
+
+    if (iter == NULL) {
+        printf("Erro de memória.\n");
+        return;
+    }
+
+    /* anda até achar o id; se chegar no fim, não existe */
+    while (lista_iter_obter(iter, &item) && item.id != id) {
+        lista_iter_avancar(iter);
+    }
+
+    if (lista_iter_remover(iter, &item)) {
+        printf("%s removido do cardápio.\n", item.nome);
+    } else {
+        printf("Não existe item com id %d.\n", id);
+    }
+
+    lista_iter_destruir(iter);
+}
 
 
 /* pedidos (fila) - parte da Isabella Camillo */
